@@ -1,0 +1,36 @@
+PASS Classes display column contract
+PASS Members display column contract
+PASS Trainers display column contract
+PASS Enrollments display column contract
+PASS Memberships display column contract
+PASS Payments display column contract
+PASS registered member join
+PASS cancelled members excluded
+PASS subscription history retained
+PASS one trainer has multiple classes
+PASS member without subscription visible
+PASS expired subscription is not current plan
+PASS empty class retained by left join
+PASS duplicate enrollment rejected
+PASS full class rejected
+PASS unknown member rejected
+PASS unknown class rejected
+PASS null input rejected
+PASS query parameters resist SQL injection
+PASS new enrollment succeeds
+PASS enrollment persists across instances
+PASS cancellation succeeds
+PASS repeated cancellation is harmless
+PASS reenrollment succeeds
+PASS reenrollment preserves earlier attempt
+PASS UI shows only latest pair attempt
+PASS latest enrollment cancels
+PASS database unique active enrollment
+PASS positive capacity constraint
+PASS positive payment constraint
+PASS payment foreign key constraint
+PASS subscription date constraint
+PASS apostrophe in member name works
+PASS concurrent requests cannot oversubscribe last seat
+PASS concurrent seat count remains one
+ALL 35 CHECKS PASSED

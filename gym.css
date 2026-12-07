@@ -1,0 +1,12 @@
+.root { -fx-font-family: "Arial", "Helvetica", sans-serif; -fx-font-size: 13px; -fx-background-color: #f8fafc; }
+.sidebar { -fx-background-color: #1e2d42; -fx-padding: 26 16 20 16; }
+.brand { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: white; -fx-padding: 0 0 18 0; }
+.nav-button { -fx-background-color: #f8fafc; -fx-background-radius: 5; -fx-cursor: hand; -fx-font-weight: bold; }
+.nav-button:hover { -fx-background-color: #dbeafe; }
+.sidebar-note { -fx-font-size: 10px; -fx-text-fill: #cbd5e1; }
+.page { -fx-padding: 28; }
+.page-title { -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #111827; }
+.table-view { -fx-background-color: white; -fx-border-color: #cbd5e1; }
+.table-view .column-header { -fx-background-color: #e9eef5; }
+.action-button { -fx-background-color: #e2e8f0; -fx-padding: 8 18; -fx-cursor: hand; }
+.action-button:hover { -fx-background-color: #cbd5e1; }
