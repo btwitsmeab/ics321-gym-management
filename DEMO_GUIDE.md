@@ -1,29 +1,34 @@
-# 15-minute presentation and live demo
+# 6-minute presentation and live demo
 
-Before presenting: add both students' names/IDs to the report, review the design,
-start MySQL, import a fresh demo schema, and launch `run.ps1`. Confirm MYSQL MODE.
+Before presenting: start MySQL, import a fresh demo schema (schema.sql then
+seed.sql), and launch `run.ps1`. Confirm MYSQL MODE. Have Figure 1 of the report
+(or docs/Gym_ER.drawio) and audit_queries.sql open in other windows so no time is
+spent searching.
 
-1. **0:00–2:00 — Scope and requirements.** Explain the six UI pages and the
-   distinction between display rows and normalized database tables.
-2. **2:00–5:00 — Model.** Open docs/Gym_ER.drawio in draw.io. Explain the seven
-   entities, member-to-class enrollment relationship, and subscription-to-payment
-   relationship. Explain the prototype's unique-name limitation.
-3. **5:00–7:00 — SQL design.** Show primary/foreign keys, CHECK constraints,
-   the generated active-enrollment key, and the use of prepared statements.
-4. **7:00–10:00 — Read operations.** Visit all six pages. In Classes, select Yoga
-   and click View registered members (Ali and Reem). In Members select Ali and
-   view both subscription periods. Select Sara in Trainers to view three classes.
-   Show Omar's expired subscription and Zaid's missing subscription. Show Payments.
-5. **10:00–13:00 — Write operations.** In Enrollments, enroll Zaid in Boxing.
-   Repeat it to demonstrate duplicate rejection. Cancel Zaid's Boxing enrollment.
-   Enroll again and show retained attempts with audit_queries.sql. Try enrolling
-   Reem in Small Group Yoga, which is full. Confirm class counts refresh.
-6. **13:00–14:00 — Persistence and concurrency.** Restart the app to show retained
-   records. Show TEST_RESULTS.txt and explain why locking the class row protects
-   the last available seat when two requests arrive together.
-7. **14:00–15:00 — Limitations and conclusion.** The provided UI has no CRUD forms
-   for members/plans/payments. The current implementation intentionally retains
-   that UI. A future UI would use immutable IDs, not unique display names.
+1. **0:00–0:45 — Scope.** The app has six pages backed by seven normalized
+   tables. The pages show joined display rows; the tables store each fact once.
+2. **0:45–1:45 — Model.** Show Figure 1. Seven entities, all relationships
+   one-to-many (crow's foot). Enrollment and Subscription resolve the
+   Member–Class and Member–Plan many-to-many relationships. R = required,
+   U = unique; names are unique because the UI identifies rows by name.
+3. **1:45–2:30 — SQL design.** Primary/foreign keys, CHECK constraints, the
+   generated active-enrollment key that blocks duplicate confirmed enrollments,
+   and prepared statements for every query.
+4. **2:30–3:45 — Read operations.** Classes: select Yoga → View registered
+   members (Ali and Reem). Members: point out Omar's expired and Zaid's missing
+   subscription; select Ali → both subscription periods. Trainers: select Sara →
+   three classes.
+5. **3:45–5:15 — Write operations.** Enrollments: enroll Zaid in Boxing, repeat
+   it to show the duplicate rejection, then cancel it. Enroll Reem in Small Group
+   Yoga to show the class-full rejection. Point out that class counts refresh.
+6. **5:15–5:45 — Concurrency and tests.** Enrollment locks the class row
+   (`SELECT … FOR UPDATE`) inside one transaction, so two requests for the last
+   seat cannot both succeed. TEST_RESULTS.txt: all 35 integration tests pass.
+7. **5:45–6:00 — Conclusion.** The provided UI has no forms to add members,
+   plans or payments, so those are seeded; a future UI would use IDs instead of
+   unique names.
+
+If time is short, skip the Trainers step in 4 and the duplicate retry in 5.
 
 ## Manual visual check still required
 
